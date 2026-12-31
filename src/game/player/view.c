@@ -415,7 +415,6 @@ static void
 SV_CalcGunOffset(edict_t *ent)
 {
 	int i;
-	float delta;
 
 	if (!ent)
 	{
@@ -433,39 +432,6 @@ SV_CalcGunOffset(edict_t *ent)
 	}
 
 	ent->client->ps.gunangles[PITCH] = xyspeed * bobfracsin * 0.005;
-
-	/* gun angles from delta movement */
-	for (i = 0; i < 3; i++)
-	{
-		delta = ent->client->oldviewangles[i] - ent->client->ps.viewangles[i];
-
-		if (delta > 180)
-		{
-			delta -= 360;
-		}
-
-		if (delta < -180)
-		{
-			delta += 360;
-		}
-
-		if (delta > 45)
-		{
-			delta = 45;
-		}
-
-		if (delta < -45)
-		{
-			delta = -45;
-		}
-
-		if (i == YAW)
-		{
-			ent->client->ps.gunangles[ROLL] += 0.1 * delta;
-		}
-
-		ent->client->ps.gunangles[i] += 0.2 * delta;
-	}
 
 	/* gun height */
 	VectorClear(ent->client->ps.gunoffset);
